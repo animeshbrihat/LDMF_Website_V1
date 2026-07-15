@@ -1,0 +1,22 @@
+{
+  "name": "Lagni Devi Memorial Foundation",
+  "short_name": "LDMF",
+  "description": "Remembering · Honouring · Serving — Empowering communities through education and service.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF6F1",
+  "theme_color": "#690A10",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

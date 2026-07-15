@@ -1,0 +1,59 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "updates": "Updates",
+    "courses": "Free Courses",
+    "activities": "Activities",
+    "gallery": "Gallery",
+    "events": "Events",
+    "highlights": "Highlights",
+    "donate": "Donate",
+    "volunteer": "Volunteer",
+    "contact": "Contact"
+  },
+  "home": {
+    "hero": {
+      "heading": "Remembering · Honouring · Serving",
+      "subheading": "Lagni Devi Memorial Foundation — Empowering communities through education, service, and remembrance.",
+      "cta_donate": "Donate Now",
+      "cta_learn": "Learn More"
+    },
+    "mission": {
+      "title": "Our Mission",
+      "pillar_remember": "Remembering",
+      "pillar_honour": "Honouring",
+      "pillar_serve": "Serving"
+    },
+    "stats": {
+      "students": "500+ Students Helped",
+      "districts": "10 Districts Reached",
+      "courses": "15 Free Courses",
+      "years": "5 Years of Service"
+    },
+    "news": {
+      "title": "Latest Updates",
+      "read_more": "Read More"
+    },
+    "events": {
+      "title": "Upcoming Events"
+    },
+    "courses": {
+      "title": "Free Courses",
+      "enroll": "Enroll Now"
+    },
+    "gallery": {
+      "title": "Photo Gallery",
+      "view_all": "View All"
+    },
+    "donate": {
+      "title": "Support Our Cause",
+      "body": "Your donation helps us serve communities, provide free education, and honour the memory of Smt. Lagni Devi.",
+      "cta": "Donate Now"
+    }
+  },
+  "footer": {
+    "tagline": "Remembering · Honouring · Serving",
+    "copyright": "Lagni Devi Memorial Foundation. All rights reserved."
+  }
+}

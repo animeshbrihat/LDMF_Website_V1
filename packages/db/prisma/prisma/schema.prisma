@@ -1,0 +1,150 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model NewsPost {
+  id          String    @id @default(cuid())
+  title       String
+  titleHi     String
+  body        String
+  bodyHi      String
+  slug        String    @unique
+  coverImage  String?
+  publishedAt DateTime?
+  isPublished Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Course {
+  id            String   @id @default(cuid())
+  title         String
+  titleHi       String
+  description   String
+  descriptionHi String
+  googleFormUrl String
+  bannerImage   String?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Activity {
+  id            String   @id @default(cuid())
+  title         String
+  titleHi       String
+  description   String
+  descriptionHi String
+  coverImage    String?
+  date          DateTime?
+  images        String[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model GalleryAlbum {
+  id         String         @id @default(cuid())
+  name       String
+  nameHi     String
+  coverImage String?
+  photos     GalleryPhoto[]
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+}
+
+model GalleryPhoto {
+  id            String       @id @default(cuid())
+  albumId       String
+  album         GalleryAlbum @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  cloudinaryUrl String
+  caption       String?
+  captionHi     String?
+  sortOrder     Int          @default(0)
+  createdAt     DateTime     @default(now())
+}
+
+model Event {
+  id            String   @id @default(cuid())
+  title         String
+  titleHi       String
+  description   String
+  descriptionHi String
+  date          DateTime
+  location      String
+  bannerImage   String?
+  isUpcoming    Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Highlight {
+  id            String  @id @default(cuid())
+  year          Int
+  title         String
+  titleHi       String
+  description   String
+  descriptionHi String
+  image         String?
+  sortOrder     Int     @default(0)
+}
+
+model HomeContent {
+  id             String @id @default(cuid())
+  heroHeading    String @default("Remembering · Honouring · Serving")
+  heroHeadingHi  String @default("याद · सम्मान · सेवा")
+  heroSubheading String @default("Empowering communities through education, service, and remembrance.")
+  heroSubheadingHi String @default("शिक्षा, सेवा और स्मरण के माध्यम से समुदायों को सशक्त बनाना।")
+  missionText    String @default("We work to remember Smt. Lagni Devi, honour her legacy, and serve communities in her name.")
+  missionTextHi  String @default("हम श्रीमती लग्नी देवी को याद करने, उनकी विरासत का सम्मान करने और उनके नाम पर समुदायों की सेवा करने के लिए काम करते हैं।")
+  keyNumbers     Json   @default("[{\"label\":\"Students Helped\",\"labelHi\":\"छात्रों की मदद\",\"value\":\"500+\"},{\"label\":\"Districts Reached\",\"labelHi\":\"जिलों तक पहुँच\",\"value\":\"10\"},{\"label\":\"Free Courses\",\"labelHi\":\"निःशुल्क पाठ्यक्रम\",\"value\":\"15\"},{\"label\":\"Years of Service\",\"labelHi\":\"सेवा के वर्ष\",\"value\":\"5\"}]")
+  bankDetails    String @default("Account Name: Lagni Devi Memorial Foundation\nAccount Number: XXXXXXXXXXXXXXXX\nIFSC: XXXXXXXX\nBranch: XXXXXXXX")
+  upiQrImage     String?
+}
+
+model VolunteerSubmission {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String
+  city        String
+  skills      String
+  message     String?
+  submittedAt DateTime @default(now())
+}
+
+model ContactSubmission {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String?
+  subject     String
+  message     String
+  submittedAt DateTime @default(now())
+  isRead      Boolean  @default(false)
+}
+
+model Donation {
+  id                String   @id @default(cuid())
+  donorName         String
+  email             String
+  phone             String?
+  amount            Int
+  razorpayOrderId   String?  @unique
+  razorpayPaymentId String?  @unique
+  status            String   @default("pending")
+  showOnWall        Boolean  @default(true)
+  createdAt         DateTime @default(now())
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  lastLogin    DateTime?
+  createdAt    DateTime  @default(now())
+}

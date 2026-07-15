@@ -1,0 +1,13 @@
+{
+  "name": "@ldmf/types",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "lint": "echo \"No linting for types package\""
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  }
+}
