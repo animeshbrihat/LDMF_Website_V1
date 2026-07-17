@@ -58,7 +58,7 @@ module.exports = {
       },
       fontFamily: {
         display: ['Playfair Display', 'Georgia', 'serif'],
-        body: ['Inter', 'system-ui', 'sans-serif'],
+        body: ['DM Sans', 'system-ui', 'sans-serif'],
         devanagari: ['Noto Sans Devanagari', 'sans-serif'],
       },
       boxShadow: {

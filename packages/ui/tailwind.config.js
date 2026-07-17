@@ -11,7 +11,7 @@ module.exports = {
       },
       fontFamily: {
         display: ['Playfair Display', 'Georgia', 'serif'],
-        body: ['Inter', 'system-ui', 'sans-serif'],
+        body: ['DM Sans', 'system-ui', 'sans-serif'],
         devanagari: ['Noto Sans Devanagari', 'sans-serif'],
       },
       boxShadow: { card: '0 2px 8px 0 rgba(26,26,26,0.08)', 'card-hover': '0 8px 24px 0 rgba(26,26,26,0.12)' },

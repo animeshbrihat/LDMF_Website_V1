@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -16,6 +16,43 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
   }
+}
+
+@layer components {
+  .section-kicker {
+    @apply flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700;
+  }
+
+  .section-kicker::before {
+    content: '';
+    @apply h-px w-8 bg-gold;
+  }
+
+  .photo-placeholder {
+    @apply flex items-center justify-center bg-crimson;
+    background-image: linear-gradient(145deg, rgba(105, 10, 16, 0.15), rgba(26, 26, 26, 0.3)), radial-gradient(circle at 22% 22%, rgba(242, 217, 159, 0.9) 0 7%, transparent 7.5%), radial-gradient(circle at 73% 34%, rgba(199, 160, 70, 0.52) 0 17%, transparent 17.5%), linear-gradient(130deg, #a93935, #690a10 44%, #2c1715);
+  }
+
+  .photo-placeholder::before {
+    content: '';
+    @apply absolute inset-0 opacity-30;
+    background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.22) 0 1px, transparent 1px 12px);
+  }
+}
+
+@layer utilities {
+  .animate-rise { animation: rise-in 700ms cubic-bezier(.22, 1, .36, 1) both; }
+  .animate-photo-reveal { animation: photo-reveal 1000ms 180ms cubic-bezier(.22, 1, .36, 1) both; }
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+}
+
+@keyframes rise-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes photo-reveal { from { clip-path: inset(0 0 100% 0); opacity: .2; transform: translateY(24px); } to { clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }
 
 @layer utilities {

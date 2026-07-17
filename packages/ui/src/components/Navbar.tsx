@@ -1,8 +1,7 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { cn } from '../lib/utils'
-import { Button } from './Button'
 
 export interface NavLink {
   label: string
@@ -22,11 +21,28 @@ export function Navbar({
   links,
   locale = 'en',
   onLocaleToggle,
-  logoSrc,
+  logoSrc = '/logo.png',
   logoAlt = 'Lagni Devi Memorial Foundation',
   donateHref = '/donate',
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [activeLocale, setActiveLocale] = useState(locale)
+
+  useEffect(() => {
+    const routeLocale = window.location.pathname.split('/')[1]
+    if (routeLocale === 'en' || routeLocale === 'hi') setActiveLocale(routeLocale)
+  }, [])
+
+  const toggleLocale = () => {
+    const segments = window.location.pathname.split('/')
+    const currentLocale = segments[1]
+    if (currentLocale === 'en' || currentLocale === 'hi') {
+      segments[1] = currentLocale === 'en' ? 'hi' : 'en'
+      window.location.assign(segments.join('/') || '/')
+      return
+    }
+    window.location.assign(`/${activeLocale === 'en' ? 'hi' : 'en'}${window.location.pathname}`)
+  }
 
   return (
     <nav className="bg-white border-b border-cream-200 sticky top-0 z-50 shadow-sm">
@@ -41,9 +57,6 @@ export function Navbar({
                 <span className="text-cream font-display font-bold text-lg">L</span>
               </div>
             )}
-            <span className="font-display font-bold text-crimson text-sm sm:text-base leading-tight hidden sm:block max-w-[160px]">
-              Lagni Devi Memorial Foundation
-            </span>
           </a>
 
           {/* Desktop nav */}
@@ -61,19 +74,15 @@ export function Navbar({
 
           {/* Right side */}
           <div className="flex items-center gap-2">
-            {onLocaleToggle && (
-              <button
-                onClick={onLocaleToggle}
-                className="px-3 py-1.5 text-sm font-semibold border border-gold rounded-lg text-gold-700 hover:bg-gold-50 transition-colors"
-                aria-label="Toggle language"
-              >
-                {locale === 'en' ? 'हिं' : 'EN'}
-              </button>
-            )}
-            <a href={donateHref}>
-              <Button size="sm" variant="primary">
-                Donate
-              </Button>
+            <button
+              onClick={onLocaleToggle || toggleLocale}
+              className="px-3 py-1.5 text-sm font-semibold border border-gold rounded-lg text-gold-700 hover:bg-gold-50 transition-colors"
+              aria-label="Toggle language"
+            >
+              {activeLocale === 'en' ? 'हिं' : 'EN'}
+            </button>
+            <a href={donateHref} className="hidden rounded-md bg-crimson px-3 py-1.5 text-sm font-semibold text-cream shadow-sm transition hover:bg-crimson-600 sm:inline-flex">
+              Donate
             </a>
             {/* Hamburger */}
             <button

@@ -65,7 +65,7 @@ export function Footer({
               </h3>
               <ul className="space-y-2">
                 {socialLinks.map((link) => (
-                  <li key={link.href}>
+                  <li key={`${link.label}-${link.href}`}>
                     <a
                       href={link.href}
                       target="_blank"
